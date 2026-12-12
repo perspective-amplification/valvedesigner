@@ -1,5 +1,5 @@
-# valvedesigner-web
-A Javascript valve circuit design aid
+# Valve Designer
+[Open Valve Designer](https://perspective-amplification.github.io/valvedesigner/) to design and model valve circuits.
 
 ## Current repository guide
 
@@ -20,7 +20,7 @@ The [triode modeller](public/modelling.html#triode) fits Cohen–Helie parameter
 | [Development](docs/design/development.md) | Local running and verification |
 | [ROADMAP.md](ROADMAP.md) | Proposed improvements and known limitations |
 
-Run `node tests/catalogue-loading.cjs` for asynchronous loading, validation, retry and workspace startup checks. Run `node tests/catalogue.cjs` to check the active catalogue against its archive and exercise all live circuit/model combinations. Historical regression suites use the archived catalogue to retain retired-model coverage. Run `node tests/numerical-baseline.cjs` for numerical regression and page-adapter smoke checks, and `node tests/plot-baseline.cjs` for shared plotting regression checks. Run `node tests/circuit-calculations.cjs` for consolidated circuit calculation and adapter checks. Run `node tests/designer-workspace.cjs` for the shared workspace’s unit conversion, state, routes and numerical binding. Run `node tests/tools-workspace.cjs` for tools input validation, edited model/chart/export preservation and redirects. No CI is currently configured. These are steady-state design and load-line tools, not a general transient/frequency-domain simulator. The history below describes the project's origins; the design documents describe the current source implementation.
+Run `node tests/catalogue-loading.cjs` for asynchronous loading, validation, retry and workspace startup checks. Run `node tests/catalogue.cjs` to check the active catalogue against its archive and exercise all live circuit/model combinations. Historical regression suites use the archived catalogue to retain retired-model coverage. Run `node tests/numerical-baseline.cjs` for numerical regression and page-adapter smoke checks, and `node tests/plot-baseline.cjs` for shared plotting regression checks. Run `node tests/circuit-calculations.cjs` for consolidated circuit calculation and adapter checks. Run `node tests/designer-workspace.cjs` for the shared workspace’s unit conversion, state, routes and numerical binding. Run `node tests/tools-workspace.cjs` for tools input validation, edited model/chart/export preservation and redirects. The [Pages workflow](.github/workflows/pages.yml) runs the regression suites on pushes to main and manual runs from main, then publishes only public/ at the site root. These are steady-state design and load-line tools, not a general transient/frequency-domain simulator. The history below describes the project's origins; the design documents describe the current source implementation.
 
 ## Licence
 
@@ -45,6 +45,6 @@ The following circuits are in the pipeline:
 * Cathodyne Phase Splitter
 * Transformer output stages (SE/PP, Triode/Pentode and Untapped/Ultralinear)
 
-To return to this project, now that the Qt version is no longer dependent on ngSpice, the static HTML pages represent the porting of the Valve Designer to Javascript (using ChartJs as the charting engine). The currently implemented circuits are available from the [index page](https://olivergardiner.github.io/valvedesigner-web/public/designer.html).
+To return to this project, now that the Qt version is no longer dependent on ngSpice, the static HTML pages represent the porting of the Valve Designer to Javascript (using ChartJs as the charting engine). The currently implemented circuits are available from the [index page](https://perspective-amplification.github.io/valvedesigner/designer.html).
 
-In addition to the circuit designers, there is also a [generic anode characteristics viewer](https://olivergardiner.github.io/valvedesigner-web/public/characteristics.html) and a [pentode modeller](https://olivergardiner.github.io/valvedesigner-web/public/pentodemodeller.html).
+In addition to the circuit designers, there is also a [generic anode characteristics viewer](https://perspective-amplification.github.io/valvedesigner/characteristics.html) and a [pentode modeller](https://perspective-amplification.github.io/valvedesigner/pentodemodeller.html).

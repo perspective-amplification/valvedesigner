@@ -34,7 +34,7 @@ Valve Designer is a static JavaScript suite for triode and pentode audio circuit
 
 ## Verification
 
-There is no build, package manifest or CI configuration. Run `node tests/numerical-baseline.cjs` for the numerical regression suite and triode page-adapter smoke checks. Also run `node tests/plot-baseline.cjs` for all tools’ chart/output/export snapshots and shared sampling contracts. Follow docs/design/development.md. Run `git diff --check`; check JavaScript syntax with Node when available. Manually exercise affected pages for behaviour changes. Numerical changes require representative before/after results with units, tolerances and failure cases; visual plausibility alone is insufficient. Do not introduce a tooling migration for a small fix.
+There is no build or package manifest. The Pages workflow runs tests/*.cjs before deployment. Run `node tests/numerical-baseline.cjs` for the numerical regression suite and triode page-adapter smoke checks. Also run `node tests/plot-baseline.cjs` for all tools’ chart/output/export snapshots and shared sampling contracts. Follow docs/design/development.md. Run `git diff --check`; check JavaScript syntax with Node when available. Manually exercise affected pages for behaviour changes. Numerical changes require representative before/after results with units, tolerances and failure cases; visual plausibility alone is insufficient. Do not introduce a tooling migration for a small fix.
 
 Run `node tests/catalogue-loading.cjs` after loader/startup changes (HTTP, schema validation, timeouts, retry, atomic install and DOM startup checks). Pages require HTTP serving, including local testing.
 

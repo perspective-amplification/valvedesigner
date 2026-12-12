@@ -8,7 +8,7 @@ Serve the repository using Live Server or another static HTTP server. Direct fil
 python -m http.server 8000
 ```
 
-Visit http://localhost:8000/public/designer.html. Use /public/characteristics.html and /public/modelling.html for the other workspaces; old modeller URLs redirect. Shared navigation reaches every tool. public/index.html also redirects to the shared designer. Chart.js and jQuery require CDN access. No npm installation or compilation is required; structuredClone requires a modern browser.
+Visit http://localhost:8000/public/designer.html. Use /public/characteristics.html and /public/modelling.html for the other workspaces; old modeller URLs redirect. Shared navigation reaches every tool. public/index.html also redirects to the shared designer. Chart.js and jQuery are served from public/vendor. No npm installation or compilation is required; structuredClone requires a modern browser.
 
 ## Existing checks
 
@@ -28,7 +28,7 @@ These checks do not validate circuit mathematics or browser behaviour. Documenta
 
 ## Behaviour verification checklist
 
-- Open each affected tool; check browser console, CDN loading, schematic image, labels and initial chart.
+- Open each affected tool; check browser console, local asset loading, theme persistence, keyboard navigation and the 390px layout, schematic image, labels and initial chart.
 - Select another valve and edit each affected input. Confirm outputs and plots update, without stale datasets or catalogue mutation.
 - For small-signal stages, record operating voltages/currents and gains. For power stages, include screen setting/tap, bias current, transformer load, cathode resistor and estimated power.
 - For modeller changes, load a datasheet image, check alignment, move each slider, edit the static point and name, switch templates and parse the copied JSON.

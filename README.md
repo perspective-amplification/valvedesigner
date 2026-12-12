@@ -3,7 +3,7 @@ A Javascript valve circuit design aid
 
 ## Current repository guide
 
-Serve this repository with Live Server or another static HTTP server and visit `/public/designer.html`. Opening the HTML directly with a file:// URL cannot load the tube catalogue. If Python is installed, `python -m http.server 8000` from the repository root serves it at <http://localhost:8000/public/designer.html>. There is no build or npm installation. Chart.js and jQuery are loaded from CDNs and require internet access. `public/index.html` also redirects to the shared designer.
+Serve this repository with Live Server or another static HTTP server and visit `/public/designer.html`. Opening the HTML directly with a file:// URL cannot load the tube catalogue. If Python is installed, `python -m http.server 8000` from the repository root serves it at <http://localhost:8000/public/designer.html>. There is no build or npm installation. Scripts, styles and fonts are served locally. The theme selector remembers Light, Dark or System across workspaces when browser storage is available. `public/index.html` also redirects to the shared designer.
 
 The shared designer hosts all eight calculators. Choose a circuit in the selector, or browse `designer.html#circuits`. Each circuit retains its own selected valve and edits while switching within the page. Original calculator URLs redirect to their matching `designer.html#<circuit>` route.
 
@@ -21,6 +21,10 @@ The [triode modeller](public/modelling.html#triode) fits Cohen–Helie parameter
 | [ROADMAP.md](ROADMAP.md) | Proposed improvements and known limitations |
 
 Run `node tests/catalogue-loading.cjs` for asynchronous loading, validation, retry and workspace startup checks. Run `node tests/catalogue.cjs` to check the active catalogue against its archive and exercise all live circuit/model combinations. Historical regression suites use the archived catalogue to retain retired-model coverage. Run `node tests/numerical-baseline.cjs` for numerical regression and page-adapter smoke checks, and `node tests/plot-baseline.cjs` for shared plotting regression checks. Run `node tests/circuit-calculations.cjs` for consolidated circuit calculation and adapter checks. Run `node tests/designer-workspace.cjs` for the shared workspace’s unit conversion, state, routes and numerical binding. Run `node tests/tools-workspace.cjs` for tools input validation, edited model/chart/export preservation and redirects. No CI is currently configured. These are steady-state design and load-line tools, not a general transient/frequency-domain simulator. The history below describes the project's origins; the design documents describe the current source implementation.
+
+## Licence
+
+Copyright (c) 2024–2026 Oliver Gardiner. Valve Designer is free software under the [GNU General Public License](LICENSE), version 3 or any later version (GPL-3.0-or-later), without warranty. The [original MIT notice](docs/original-MIT.txt) is retained for the earlier code. See [third-party notices](docs/third-party.md) for bundled libraries, fonts and shared design assets.
 
 ## Project history
 

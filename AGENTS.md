@@ -18,6 +18,8 @@ Valve Designer is a static JavaScript suite for triode and pentode audio circuit
 
 ## Change conventions
 
+- Follow the [Perspective Amplification web app standard](https://github.com/perspective-amplification/standards/blob/main/webapp-style/webapp-style-standard.md). Use public/pa-tokens.css for UI colours, fonts and components. Update it from the standards repository and record the revision in docs/third-party.md. Keep chart and schematic surfaces white in every theme.
+
 - Keep changes scoped. Documentation work does not authorise equation fixes or coefficient changes.
 - Preserve classic script loading, global names and the page-level `circuit` used by inline handlers unless a migration is requested.
 - Match nearby JavaScript style: tabs, classes and camelCase methods. Avoid unrelated reformatting.

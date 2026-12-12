@@ -199,7 +199,7 @@ class DesignerWorkspace {
 		for (const link of designerCalculatorLinks) {
 			const card = this.create('a', 'panel directory-card');
 			card.href = link.href;
-			card.append(this.create('span', 'eyebrow', link.category), this.create('h2', '', link.title),
+			card.append(this.create('span', 'pa-overline', link.category), this.create('h2', '', link.title),
 				this.create('p', '', link.description), this.create('span', 'card-link', 'Open calculator →'));
 			directory.append(card);
 		}

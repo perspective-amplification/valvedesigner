@@ -84,3 +84,7 @@ Use a versioned JSON-compatible valveCatalogue object inside tubes.js, preservin
 ## 2026-11-11: asynchronously load the shared tube catalogue
 
 Move the canonical data unchanged from tubes.js to tubes.json. Retain classic scripts and synchronous numerical APIs after validated data is installed. Start all three workspaces from one async bootstrap with loading, error and retry states. Share in-flight requests, time out after 15 seconds, validate before atomic publication, and allow retry after failure. Use HTTP serving for local development; explain file:// restrictions in the UI. Successful data remains cached per page. Numerical fixtures, model coefficients, static points and display/fitting settings are unchanged.
+
+## 12 December 2026 — Shared web app styling
+
+All three workspaces use the Perspective Amplification tokens and local assets so they can run on an offline HTTP server. The theme preference is shared across pages. Plot and schematic backgrounds stay white to preserve the existing drawing colours. The project uses GPL-3.0-or-later and retains the earlier MIT notice.

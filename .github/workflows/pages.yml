@@ -13,9 +13,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  package:
+  test:
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04
+    # The exact plot hashes match Windows but differ on the Linux runner.
+    runs-on: windows-2025
     steps:
       - name: Check out the selected revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -26,10 +27,20 @@ jobs:
         with:
           node-version: '26.14.0'
       - name: Run regression suites
+        shell: bash
         run: |
           for suite in tests/*.cjs; do
             node "$suite"
           done
+
+  package:
+    needs: test
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out the tested revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
